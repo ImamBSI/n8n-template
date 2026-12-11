@@ -1,6 +1,7 @@
 services:
   n8n:
-    image: n8nio/n8n:latest
+    # Versi di-pin agar update tidak melompat major version (migrasi DB n8n satu arah)
+    image: n8nio/n8n:3.6.1
     container_name: n8n
     restart: unless-stopped
 
@@ -19,19 +20,24 @@ services:
       - N8N_PORT=5678
       - N8N_PROTOCOL=${N8N_PROTOCOL:-http}
 
+      - N8N_ENCRYPTION_KEY=${N8N_ENCRYPTION_KEY}
+      - N8N_SECURE_COOKIE=${N8N_SECURE_COOKIE:-false}
+
       - NODE_ENV=production
       - GENERIC_TIMEZONE=${GENERIC_TIMEZONE:-Asia/Jakarta}
       - TZ=${TZ:-Asia/Jakarta}
 
     volumes:
       - n8n_data:/home/node/.n8n
+      # Folder workflow contoh, dipakai untuk import lewat CLI
+      - ./workflows:/workflows:ro
 
     depends_on:
       postgres:
         condition: service_healthy
 
   postgres:
-    image: postgres:16-alpine
+    image: postgres:17-alpine
     container_name: n8n-postgres
     restart: unless-stopped
 

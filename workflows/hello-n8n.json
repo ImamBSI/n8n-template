@@ -1,0 +1,73 @@
+{
+  "name": "1. Hello n8n - paling dasar",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "9761fe1e-29f6-4d6c-a7ab-542f038055e7",
+      "name": "Mulai (klik Execute)",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        -260,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "c10f2d5e-74e2-4b61-90b7-4c31aece39da",
+              "name": "pesan",
+              "value": "Halo dari n8n",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "cba957ea-55f7-4dcb-a732-d1f6d15f7c04",
+      "name": "Buat pesan",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -40,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## Workflow 1\nIni yang paling dasar.\n\n1. Klik **Execute workflow**\n2. Lihat panel **Output** di node kanan\n3. Data mengalir dari kiri ke kanan",
+        "height": 220,
+        "width": 260,
+        "color": 4
+      },
+      "id": "704bafa1-4311-42fe-9cc0-c3b0b1fdfa2c",
+      "name": "Catatan",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -560,
+        -220
+      ]
+    }
+  ],
+  "connections": {
+    "Mulai (klik Execute)": {
+      "main": [
+        [
+          {
+            "node": "Buat pesan",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {}
+}

@@ -1,0 +1,195 @@
+{
+  "name": "2. Item dan IF - logika dasar",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "74422e50-8947-4939-80ed-03a28f3f8664",
+      "name": "Mulai (klik Execute)",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        -420,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "return [\n  { json: { order: 'ORD-001', total: 75 } },\n  { json: { order: 'ORD-002', total: 150 } },\n  { json: { order: 'ORD-003', total: 300 } }\n];"
+      },
+      "id": "74c00174-6466-44b5-9e84-241ea1202409",
+      "name": "Buat 3 order",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -200,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "cbd0fe42-6ef6-4321-886c-a8ce99c14d4b",
+              "leftValue": "={{ $json.total }}",
+              "rightValue": 100,
+              "operator": {
+                "type": "number",
+                "operation": "gt"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "7657102f-8593-4a3e-b156-d6fdeedad2d7",
+      "name": "Total > 100?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        20,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "6b9733a9-cf75-4ad4-a3b1-9bef27f6276e",
+              "name": "order",
+              "value": "={{ $json.order }}",
+              "type": "string"
+            },
+            {
+              "id": "5e8f1ab0-5769-4d4d-bcf4-4432f24eab5d",
+              "name": "total",
+              "value": "={{ $json.total }}",
+              "type": "number"
+            },
+            {
+              "id": "0bfcf291-fdb3-4258-8ded-d05ddb8f486a",
+              "name": "keterangan",
+              "value": "Lolos: total > 100",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "0265e4e0-de2b-4d4b-ba51-cb6981c5a75d",
+      "name": "Lolos",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        260,
+        -140
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "93d4c78f-5dab-4894-a9c1-5108bbe05e2d",
+              "name": "order",
+              "value": "={{ $json.order }}",
+              "type": "string"
+            },
+            {
+              "id": "27da877f-6f05-4cf7-b0df-5ecc2072c7c9",
+              "name": "total",
+              "value": "={{ $json.total }}",
+              "type": "number"
+            },
+            {
+              "id": "12ffb4ca-2bed-4118-935f-922f8ac6e54f",
+              "name": "keterangan",
+              "value": "Tidak lolos: total <= 100",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "d17ea1fa-9f82-48d2-bba2-deb6010ce2f3",
+      "name": "Tidak lolos",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        260,
+        140
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## Workflow 2\nBelajar 3 hal:\n\n- **Item**: 1 node bisa keluarkan banyak item (3 order)\n- **Expression**: `{{ $json.total }}`\n- **IF**: data dipecah ke 2 cabang",
+        "height": 220,
+        "width": 280,
+        "color": 5
+      },
+      "id": "3318e763-bf16-4bc8-a25f-b0371b68f8e8",
+      "name": "Catatan",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -720,
+        -240
+      ]
+    }
+  ],
+  "connections": {
+    "Mulai (klik Execute)": {
+      "main": [
+        [
+          {
+            "node": "Buat 3 order",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Buat 3 order": {
+      "main": [
+        [
+          {
+            "node": "Total > 100?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Total > 100?": {
+      "main": [
+        [
+          {
+            "node": "Lolos",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Tidak lolos",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {}
+}
